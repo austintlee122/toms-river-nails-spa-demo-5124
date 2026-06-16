@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title id="page-title">Nail Salon — Professional Nail Care | Manicures &amp; Pedicures</title>
+<meta content="Your neighborhood nail salon. Walk-ins welcome. Gel manicures, pedicures, nail art, waxing &amp; more." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ══════════════════════════════════════════
+       PALETTE DEFINITIONS
+    ══════════════════════════════════════════ */
+    :root,
+    [data-palette="blush-rose"] {
+      --cream:#faf7f2; --blush:#f0e6e0; --rose:#c9847a; --deep-rose:#a0524a;
+      --charcoal:#2c2420; --mid:#6b5650; --light-mid:#9e8680; --white:#ffffff;
+      --nav-bg:rgba(250,247,242,0.95); --border:#e8ddd8; --ticker-bg:#2c2420;
+      --ticker-dot:#c9847a; --why-bg:#f0e6e0; --cta-bg:#2c2420; --cta-muted:#a09088;
+      --stat-bg:#faf7f2; --footer-muted:#7a6660; --footer-dim:#4a3e3a;
+      --loc-grad1:#f0e6e0; --loc-grad2:#e8ddd8;
+    }
+    [data-palette="noir-luxe"] {
+      --cream:#111111; --blush:#1a1a1a; --rose:#d4af7a; --deep-rose:#b8953f;
+      --charcoal:#f5f0e8; --mid:#a89880; --light-mid:#6b5e4a; --white:#1a1a1a;
+      --nav-bg:rgba(17,17,17,0.96); --border:#2e2e2e; --ticker-bg:#0a0a0a;
+      --ticker-dot:#d4af7a; --why-bg:#1a1a1a; --cta-bg:#0a0a0a; --cta-muted:#5a5040;
+      --stat-bg:#111111; --footer-muted:#5a5040; --footer-dim:#2a2a2a;
+      --loc-grad1:#1a1a1a; --loc-grad2:#2e2e2e;
+    }
+    [data-palette="lavender"] {
+      --cream:#f5f2fa; --blush:#ede6f5; --rose:#9b7dc0; --deep-rose:#7a5fa0;
+      --charcoal:#1e1830; --mid:#5a4e75; --light-mid:#8a7ea8; --white:#ffffff;
+      --nav-bg:rgba(245,242,250,0.95); --border:#ddd6ee; --ticker-bg:#1e1830;
+      --ticker-dot:#9b7dc0; --why-bg:#ede6f5; --cta-bg:#1e1830; --cta-muted:#6a608a;
+      --stat-bg:#f5f2fa; --footer-muted:#7a6a98; --footer-dim:#3a3058;
+      --loc-grad1:#ede6f5; --loc-grad2:#ddd6ee;
+    }
+    [data-palette="terracotta"] {
+      --cream:#f7f3ef; --blush:#f0e8e0; --rose:#c0663a; --deep-rose:#9e4e28;
+      --charcoal:#251810; --mid:#6e4e38; --light-mid:#a08060; --white:#ffffff;
+      --nav-bg:rgba(247,243,239,0.95); --border:#e0d4c4; --ticker-bg:#251810;
+      --ticker-dot:#c0663a; --why-bg:#f0e8e0; --cta-bg:#251810; --cta-muted:#806050;
+      --stat-bg:#f7f3ef; --footer-muted:#6e4e38; --footer-dim:#3a2818;
+      --loc-grad1:#f0e8e0; --loc-grad2:#e0d4c4;
+    }
+    [data-palette="ocean"] {
+      --cream:#f0f6f8; --blush:#ddf0f4; --rose:#3a8fa8; --deep-rose:#2a6e85;
+      --charcoal:#0e2835; --mid:#3a6070; --light-mid:#6a9aaa; --white:#ffffff;
+      --nav-bg:rgba(240,246,248,0.95); --border:#c8e0e8; --ticker-bg:#0e2835;
+      --ticker-dot:#3a8fa8; --why-bg:#ddf0f4; --cta-bg:#0e2835; --cta-muted:#3a6070;
+      --stat-bg:#f0f6f8; --footer-muted:#4a7888; --footer-dim:#1a3848;
+      --loc-grad1:#ddf0f4; --loc-grad2:#c8e0e8;
+    }
+    [data-palette="sage"] {
+      --cream:#f4f4f0; --blush:#e8ece4; --rose:#6a8a60; --deep-rose:#4e6e46;
+      --charcoal:#1e2418; --mid:#506040; --light-mid:#849070; --white:#ffffff;
+      --nav-bg:rgba(244,244,240,0.95); --border:#d4dcc8; --ticker-bg:#1e2418;
+      --ticker-dot:#6a8a60; --why-bg:#e8ece4; --cta-bg:#1e2418; --cta-muted:#607050;
+      --stat-bg:#f4f4f0; --footer-muted:#6a7858; --footer-dim:#2e3828;
+      --loc-grad1:#e8ece4; --loc-grad2:#d4dcc8;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      font-size: 16px;
+      line-height: 1.6;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%; display: flex; align-items: center;
+      justify-content: space-between; height: 64px;
+      transition: background 0.4s, border-color 0.4s;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 500;
+      color: var(--charcoal); text-decoration: none; letter-spacing: 0.02em; transition: color 0.4s;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.875rem; font-weight: 400; color: var(--mid); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--rose); }
+    .nav-cta { background: var(--rose); color: var(--white) !important; padding: 0.5rem 1.25rem; border-radius: 2rem; font-weight: 500 !important; transition: background 0.2s !important; }
+    .nav-cta:hover { background: var(--deep-rose) !important; }
+
+    .mobile-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--white); border-top: 1px solid var(--border);
+      padding: 0.75rem 1rem; z-index: 200; gap: 0.5rem;
+      transition: background 0.4s, border-color 0.4s;
+    }
+    .mobile-nav a { flex: 1; text-align: center; font-size: 0.75rem; color: var(--mid); text-decoration: none; padding: 0.5rem; }
+    .mobile-nav a.cta { background: var(--rose); color: var(--white); border-radius: 0.5rem; font-weight: 500; }
+
+    /* ── HERO ── */
+    .hero { min-height: 92vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; padding: 6rem 5% 4rem; max-width: 1200px; margin: 0 auto; }
+    .hero-text h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem,6vw,5.5rem); font-weight: 300; line-height: 1.05; color: var(--charcoal); margin-bottom: 1.5rem; transition: color 0.4s; }
+    .hero-text h1 em { font-style: italic; color: var(--rose); transition: color 0.4s; }
+    .hero-sub { color: var(--mid); font-size: 1.05rem; max-width: 380px; margin-bottom: 2.5rem; line-height: 1.7; transition: color 0.4s; }
+    .hero-subtitle { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rose); margin-bottom: 1rem; font-weight: 500; transition: color 0.4s; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--charcoal); color: var(--cream); padding: 0.85rem 2rem; border-radius: 0.25rem; text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em; transition: background 0.3s, color 0.3s; }
+    .btn-primary:hover { background: var(--deep-rose); color: #fff; }
+    .btn-secondary { border: 1px solid var(--charcoal); color: var(--charcoal); padding: 0.85rem 2rem; border-radius: 0.25rem; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.04em; transition: all 0.2s; }
+    .btn-secondary:hover { background: var(--charcoal); color: var(--cream); }
+    .hero-info-cards { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2.5rem; }
+    .info-card { background: var(--white); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.85rem 1.25rem; display: flex; align-items: center; gap: 0.85rem; transition: background 0.4s, border-color 0.4s; }
+    .info-card .icon { font-size: 1.2rem; }
+    .info-card strong { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--charcoal); display: block; transition: color 0.4s; }
+    .info-card span { font-size: 0.875rem; color: var(--mid); transition: color 0.4s; }
+    .info-card a { color: var(--rose); text-decoration: none; transition: color 0.4s; }
+    .hero-visual { position: relative; height: 550px; }
+    .hero-img-main { position: absolute; top: 0; right: 0; width: 80%; height: 85%; object-fit: cover; border-radius: 0.5rem; box-shadow: 0 20px 60px rgba(44,36,32,0.12); }
+    .hero-img-accent { position: absolute; bottom: 0; left: 0; width: 48%; height: 48%; object-fit: cover; border-radius: 0.5rem; box-shadow: 0 10px 30px rgba(44,36,32,0.1); border: 4px solid var(--cream); transition: border-color 0.4s; }
+    .hero-badge { position: absolute; top: 45%; right: -1rem; background: var(--rose); color: var(--white); border-radius: 50%; width: 80px; height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 500; text-align: center; line-height: 1.3; box-shadow: 0 4px 16px rgba(0,0,0,0.2); transition: background 0.4s; }
+
+    /* ── TICKER ── */
+    .ticker-wrap { background: var(--ticker-bg); overflow: hidden; padding: 0.75rem 0; white-space: nowrap; transition: background 0.4s; }
+    .ticker { display: inline-flex; animation: ticker 28s linear infinite; }
+    .ticker-item { color: var(--cream); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 2rem; opacity: 0.85; transition: color 0.4s; }
+    .ticker-item .dot { color: var(--ticker-dot); margin-right: 2rem; transition: color 0.4s; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 5%; }
+    .section-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose); font-weight: 500; margin-bottom: 0.75rem; transition: color 0.4s; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,4vw,3.2rem); font-weight: 300; color: var(--charcoal); line-height: 1.15; margin-bottom: 1.5rem; transition: color 0.4s; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); transition: background 0.4s; }
+    .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-text p { color: var(--mid); margin-bottom: 1.25rem; line-height: 1.8; transition: color 0.4s; }
+    .about-quote { border-left: 3px solid var(--rose); padding-left: 1.25rem; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: var(--charcoal); margin: 2rem 0; transition: border-color 0.4s, color 0.4s; }
+    .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3rem; }
+    .stat { text-align: center; padding: 1.5rem 1rem; background: var(--stat-bg); border-radius: 0.5rem; transition: background 0.4s; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 400; color: var(--rose); line-height: 1; transition: color 0.4s; }
+    .stat-label { font-size: 0.8rem; color: var(--mid); margin-top: 0.4rem; letter-spacing: 0.04em; transition: color 0.4s; }
+    .about-images { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .about-images img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 0.5rem; }
+    .about-images img:first-child { grid-row: span 2; aspect-ratio: auto; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--cream); transition: background 0.4s; }
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+    .services-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+    .combo-badge { background: var(--rose); color: var(--white); padding: 0.6rem 1.5rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: background 0.4s; }
+    .combo-badge .tag { background: var(--white); color: var(--rose); font-size: 0.7rem; padding: 0.15rem 0.4rem; border-radius: 1rem; font-weight: 600; transition: color 0.4s; }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; align-items: stretch; }
+    .service-card { background: var(--white); border-radius: 0.75rem; overflow: hidden; border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s, background 0.4s, border-color 0.4s; display: flex; flex-direction: column; }
+    .service-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+    .service-card img { width: 100%; height: 200px; object-fit: cover; flex-shrink: 0; }
+    .service-card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .service-card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: var(--charcoal); margin-bottom: 0.5rem; transition: color 0.4s; }
+    .service-card-desc { font-size: 0.875rem; color: var(--mid); margin-bottom: 1rem; line-height: 1.65; transition: color 0.4s; }
+    .service-toggle { font-size: 0.8rem; color: var(--rose); letter-spacing: 0.06em; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; font-weight: 500; border: none; background: none; padding: 0; transition: color 0.4s; }
+    .service-toggle .arrow { transition: transform 0.2s; display: inline-block; }
+    .service-toggle.open .arrow { transform: rotate(90deg); }
+    .pricing-table { display: none; margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+    .pricing-table.visible { display: block; }
+    .pricing-section-title { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--light-mid); margin: 0.75rem 0 0.4rem; transition: color 0.4s; }
+    .price-row { display: flex; justify-content: space-between; font-size: 0.875rem; padding: 0.3rem 0; color: var(--charcoal); transition: color 0.4s; }
+    .price-row .price { color: var(--rose); font-weight: 500; transition: color 0.4s; }
+
+    /* ── WHY ── */
+    #why { background: var(--why-bg); transition: background 0.4s; }
+    .why-inner { max-width: 1100px; margin: 0 auto; }
+    .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3rem; }
+    .why-card { background: var(--white); border-radius: 0.75rem; padding: 2rem 1.5rem; text-align: center; transition: background 0.4s; }
+    .why-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .why-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--charcoal); margin-bottom: 0.5rem; transition: color 0.4s; }
+    .why-desc { font-size: 0.875rem; color: var(--mid); line-height: 1.65; transition: color 0.4s; }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--white); transition: background 0.4s; }
+    .reviews-inner { max-width: 1100px; margin: 0 auto; }
+    .reviews-header { display: flex; align-items: center; gap: 3rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .rating-big { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300; color: var(--charcoal); line-height: 1; transition: color 0.4s; }
+    .rating-stars { color: var(--rose); font-size: 1.4rem; transition: color 0.4s; }
+    .rating-count { font-size: 0.875rem; color: var(--mid); margin-top: 0.25rem; transition: color 0.4s; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .review-card { background: var(--cream); border-radius: 0.75rem; padding: 1.75rem; transition: background 0.4s; }
+    .review-stars { color: var(--rose); font-size: 1rem; margin-bottom: 1rem; transition: color 0.4s; }
+    .review-text { font-size: 0.9rem; color: var(--charcoal); line-height: 1.75; margin-bottom: 1.25rem; font-style: italic; transition: color 0.4s; }
+    .review-meta { font-size: 0.75rem; color: var(--light-mid); letter-spacing: 0.04em; transition: color 0.4s; }
+
+    /* ── HOURS ── */
+    #hours { background: var(--cream); transition: background 0.4s; }
+    .hours-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid var(--border); }
+    .hours-table td { padding: 0.85rem 0; font-size: 0.9rem; transition: color 0.4s; }
+    .hours-table td:last-child { text-align: right; color: var(--mid); }
+    .hours-table tr.today td { font-weight: 500; color: var(--charcoal); }
+    .hours-table tr.today td:first-child::after { content: " ·"; color: var(--rose); }
+    .location-card { background: var(--white); border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; transition: background 0.4s, border-color 0.4s; }
+    .location-map-placeholder { height: 160px; background: linear-gradient(135deg, var(--loc-grad1) 0%, var(--loc-grad2) 100%); display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+    .location-details { padding: 1.5rem; }
+    .location-row { display: flex; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.875rem; }
+    .location-row .loc-icon { color: var(--rose); width: 1.2rem; flex-shrink: 0; transition: color 0.4s; }
+    .location-row strong { color: var(--charcoal); display: block; margin-bottom: 0.15rem; font-size: 0.8rem; letter-spacing: 0.04em; transition: color 0.4s; }
+    .location-row span { color: var(--mid); line-height: 1.5; transition: color 0.4s; }
+    .location-row a { color: var(--rose); text-decoration: none; transition: color 0.4s; }
+
+    /* ── CTA / FOOTER ── */
+    .cta-banner { background: var(--cta-bg); padding: 5rem 5%; text-align: center; transition: background 0.4s; }
+    .cta-banner .section-label { color: var(--rose); }
+    .cta-banner h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,4vw,3.5rem); font-weight: 300; color: var(--white); margin-bottom: 1rem; transition: color 0.4s; }
+    .cta-banner p { color: var(--cta-muted); margin-bottom: 2.5rem; max-width: 480px; margin-left: auto; margin-right: auto; transition: color 0.4s; }
+    .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-light { background: var(--white); color: var(--charcoal); padding: 0.85rem 2rem; border-radius: 0.25rem; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: background 0.4s, color 0.4s; }
+    .btn-rose { background: var(--rose); color: var(--white); padding: 0.85rem 2rem; border-radius: 0.25rem; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: background 0.4s; }
+    footer { background: var(--cta-bg); border-top: 1px solid rgba(255,255,255,0.06); padding: 3rem 5% 2rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; transition: background 0.4s; }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--white); margin-bottom: 0.5rem; transition: color 0.4s; }
+    .footer-sub { font-size: 0.8rem; color: var(--footer-muted); transition: color 0.4s; }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a { font-size: 0.8rem; color: var(--footer-muted); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--rose); }
+    .footer-note { grid-column: 1/-1; font-size: 0.75rem; color: var(--footer-dim); padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; transition: color 0.4s; }
+
+    /* ══════════════════════════════════════════
+       FLOATING ACTION BUTTONS (FAB STACK)
+    ══════════════════════════════════════════ */
+    .fab-stack {
+      position: fixed;
+      right: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      z-index: 999;
+    }
+    .fab-btn {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+      transition: transform 0.2s, background 0.3s;
+      position: relative;
+    }
+    .fab-btn:hover { transform: scale(1.1); }
+    .fab-btn.active { transform: scale(1.1) rotate(45deg); }
+    .fab-palette { background: var(--charcoal); color: var(--cream); }
+    .fab-edit    { background: var(--rose);     color: var(--white); }
+
+    /* fab tooltips */
+    .fab-btn::before {
+      content: attr(data-tip);
+      position: absolute;
+      right: 54px;
+      background: var(--charcoal);
+      color: var(--cream);
+      font-size: 0.7rem;
+      white-space: nowrap;
+      padding: 0.3rem 0.6rem;
+      border-radius: 0.3rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .fab-btn:hover::before { opacity: 1; }
+
+    /* ══════════════════════════════════════════
+       SHARED PANEL BASE
+    ══════════════════════════════════════════ */
+    .side-panel {
+      position: fixed;
+      right: 4.5rem;
+      top: 50%;
+      transform: translateY(-50%) translateX(12px);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s, background 0.4s, border-color 0.4s;
+      z-index: 998;
+      max-height: 80vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    .side-panel.open {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(-50%) translateX(0);
+    }
+    .panel-header {
+      padding: 1rem 1.1rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.4s;
+    }
+    .panel-title {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--light-mid);
+      font-weight: 500;
+      transition: color 0.4s;
+    }
+    .panel-body { padding: 0.85rem 1.1rem 1.1rem; }
+
+    /* ── PALETTE PANEL ── */
+    #palettePanel { width: 220px; }
+    .palette-options { display: flex; flex-direction: column; gap: 0.35rem; }
+    .palette-option {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.5rem 0.55rem; border-radius: 0.5rem;
+      cursor: pointer; border: none; background: transparent;
+      width: 100%; text-align: left; transition: background 0.15s;
+    }
+    .palette-option:hover { background: var(--cream); }
+    .palette-option.active { background: var(--blush); }
+    .palette-swatch {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid transparent; transition: border-color 0.2s, transform 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .palette-option.active .palette-swatch { border-color: var(--charcoal); transform: scale(1.1); }
+    .palette-swatch::before, .palette-swatch::after { content:''; position:absolute; top:0; bottom:0; width:50%; }
+    .palette-swatch::before { left:0; }
+    .palette-swatch::after  { right:0; }
+    .sw-blush-rose::before  { background:#c9847a; } .sw-blush-rose::after  { background:#faf7f2; }
+    .sw-noir-luxe::before   { background:#d4af7a; } .sw-noir-luxe::after   { background:#111111; }
+    .sw-lavender::before    { background:#9b7dc0; } .sw-lavender::after    { background:#f5f2fa; }
+    .sw-terracotta::before  { background:#c0663a; } .sw-terracotta::after  { background:#f7f3ef; }
+    .sw-ocean::before       { background:#3a8fa8; } .sw-ocean::after       { background:#f0f6f8; }
+    .sw-sage::before        { background:#6a8a60; } .sw-sage::after        { background:#f4f4f0; }
+    .palette-name { font-size: 0.78rem; font-weight: 500; color: var(--charcoal); line-height: 1.2; transition: color 0.4s; display: block; }
+    .palette-hint { font-size: 0.66rem; color: var(--light-mid); line-height: 1.2; transition: color 0.4s; display: block; }
+    .panel-footer { margin-top: 0.75rem; padding-top: 0.65rem; border-top: 1px solid var(--border); font-size: 0.63rem; color: var(--light-mid); text-align: center; letter-spacing: 0.05em; line-height: 1.5; transition: color 0.4s, border-color 0.4s; }
+
+    /* ── EDIT PANEL ── */
+    #editPanel { width: 270px; }
+    .field-group { margin-bottom: 1rem; }
+    .field-group:last-of-type { margin-bottom: 0.5rem; }
+    .field-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--light-mid);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.3rem;
+      transition: color 0.4s;
+    }
+    .field-input {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.82rem;
+      font-family: 'DM Sans', sans-serif;
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      background: var(--cream);
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.2s, background 0.4s, color 0.4s;
+      line-height: 1.4;
+    }
+    .field-input:focus { border-color: var(--rose); }
+    .field-divider {
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 600;
+      margin: 1rem 0 0.6rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.4s, border-color 0.4s;
+    }
+    .apply-btn {
+      width: 100%;
+      margin-top: 0.85rem;
+      padding: 0.6rem;
+      background: var(--rose);
+      color: var(--white);
+      border: none;
+      border-radius: 0.4rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .apply-btn:hover { background: var(--deep-rose); }
+    .apply-btn.saved { background: #4caf80; }
+    .export-btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.6rem;
+      background: transparent;
+      color: var(--rose);
+      border: 1.5px solid var(--rose);
+      border-radius: 0.4rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.4s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .export-btn:hover { background: var(--rose); color: var(--white); }
+    .export-divider {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--light-mid);
+      text-align: center;
+      margin: 0.6rem 0 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .export-divider::before, .export-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .export-hint {
+      font-size: 0.65rem;
+      color: var(--light-mid);
+      text-align: center;
+      line-height: 1.5;
+      margin-top: 0.4rem;
+      transition: color 0.4s;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 2rem; }
+      .hero-visual { height: 340px; order: -1; }
+      .hero-badge { display: none; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-images { display: none; }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .why-grid { grid-template-columns: repeat(2,1fr); }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2,1fr); }
+      .hours-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .nav-links { display: none; }
+      .mobile-nav { display: flex; }
+      body { padding-bottom: 60px; }
+      footer { grid-template-columns: 1fr; }
+      .fab-stack { right: 0.75rem; top: auto; bottom: 5.25rem; transform: none; }
+      .side-panel {
+        right: auto; left: 50%; bottom: 7rem; top: auto;
+        transform: translateX(-50%) translateY(10px);
+        max-height: 70vh;
+      }
+      .side-panel.open { transform: translateX(-50%) translateY(0); }
+    }
+    @media (max-width: 580px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .hero-img-accent { display: none; }
+      #editPanel, #palettePanel { width: min(90vw, 300px); }
+    }
+  </style>
+</head>
+<body data-palette="blush-rose">
+<!-- ═══════════════════════════════════════
+       FAB STACK
+  ═══════════════════════════════════════ -->
+
+<!-- PALETTE PANEL -->
+
+<!-- EDIT / CUSTOMIZE PANEL -->
+
+<!-- ═══ NAV ═══ -->
+<nav>
+<a class="nav-logo" href="#home">Toms River Nails &amp; Spa</a>
+<ul class="nav-links">
+<li><a href="#services">Services</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#hours">Hours</a></li>
+<li><a class="nav-cta" href="#">Call +1 848-223-7477</a></li>
+</ul>
+</nav>
+<!-- MOBILE NAV -->
+<div class="mobile-nav">
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#reviews">Reviews</a>
+<a href="#hours">Hours</a>
+<a class="cta" href="#">Call +1 848-223-7477</a>
+</div>
+<!-- ═══ HERO ═══ -->
+<div class="hero" id="home">
+<div class="hero-text">
+<p class="hero-subtitle">Toms River Nails &amp; Spa · Toms River NJ</p>
+<h1>Your nails, <em>perfectly done.</em></h1>
+<p class="hero-sub">Your neighborhood nail salon. Walk-ins always welcome — no appointment needed. Clean, friendly, and a color wall you'll want to spend time with.</p>
+<div class="hero-actions">
+<a class="btn-primary" href="#">Call +1 848-223-7477</a>
+<a class="btn-secondary" href="#services">See Services</a>
+</div>
+<div class="hero-info-cards">
+<div class="info-card">
+<span class="icon">📍</span>
+<div>
+<strong>Address</strong>
+<span></span>
+</div>
+</div>
+<div class="info-card">
+<span class="icon">🕐</span>
+<div>
+<strong>Hours Today</strong>
+<span>Mon–Fri 10am–7:30pm  ·  Sat 9:30am–7pm  ·  Sun 10am–6pm</span>
+</div>
+</div>
+<div class="info-card">
+<span class="icon">📞</span>
+<div>
+<strong>Phone</strong>
+<span><a href="tel:+18482237477">+1 848-223-7477</a></span>
+</div>
+</div>
+</div>
+</div>
+<div class="hero-visual">
+<img alt="Manicured nails" class="hero-img-main" src="https://images.pexels.com/photos/7664093/pexels-photo-7664093.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700"/>
+<img alt="White nail polish" class="hero-img-accent" src="https://images.pexels.com/photos/12653042/pexels-photo-12653042.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400"/>
+<div class="hero-badge">Mani + Pedi<br/>Combo<br/>$55</div>
+</div>
+</div>
+<!-- TICKER -->
+<div class="ticker-wrap">
+<div class="ticker">
+<span class="ticker-item"><span class="dot">✦</span> Gel Manicure</span>
+<span class="ticker-item"><span class="dot">✦</span> Classic Pedicure</span>
+<span class="ticker-item"><span class="dot">✦</span> Acrylic Nails</span>
+<span class="ticker-item"><span class="dot">✦</span> Nail Art</span>
+<span class="ticker-item"><span class="dot">✦</span> Organic Waxing</span>
+<span class="ticker-item"><span class="dot">✦</span> Chair Massage</span>
+<span class="ticker-item"><span class="dot">✦</span> Walk-Ins Welcome</span>
+<span class="ticker-item"><span class="dot">✦</span> Free Parking</span>
+<span class="ticker-item"><span class="dot">✦</span> Mani + Pedi $55</span>
+<span class="ticker-item"><span class="dot">✦</span> Gel Manicure</span>
+<span class="ticker-item"><span class="dot">✦</span> Classic Pedicure</span>
+<span class="ticker-item"><span class="dot">✦</span> Acrylic Nails</span>
+<span class="ticker-item"><span class="dot">✦</span> Nail Art</span>
+<span class="ticker-item"><span class="dot">✦</span> Organic Waxing</span>
+<span class="ticker-item"><span class="dot">✦</span> Chair Massage</span>
+<span class="ticker-item"><span class="dot">✦</span> Walk-Ins Welcome</span>
+<span class="ticker-item"><span class="dot">✦</span> Free Parking</span>
+<span class="ticker-item"><span class="dot">✦</span> Mani + Pedi $55</span>
+</div>
+</div>
+<!-- ABOUT -->
+<section id="about">
+<div class="about-inner">
+<div class="about-text">
+<p class="section-label">Our Story</p>
+<h2 class="section-title">Your neighborhood nail spot.</h2>
+<p><span>Toms River Nails &amp; Spa</span> has been a quiet staple of the community — the kind of place regulars trust and newcomers discover by word of mouth. Friendly staff, a spotless salon, and a relaxed vibe where you're treated like a regular from day one.</p>
+<p>Walk in any time, no appointment needed. Whether it's a quick polish change before a night out or a full mani-pedi afternoon, we'll take care of you.</p>
+<blockquote class="about-quote">"The facilities are super clean and the staff is friendly. This is my go-to nail spot."</blockquote>
+<div class="stats-row">
+<div class="stat"><div class="stat-num">4.1</div><div class="stat-label">Google Rating</div></div>
+<div class="stat"><div class="stat-num">57+</div><div class="stat-label">Reviews</div></div>
+<div class="stat"><div class="stat-num">8+</div><div class="stat-label">Services</div></div>
+<div class="stat"><div class="stat-num">★★★★</div><div class="stat-label">Rated</div></div>
+</div>
+</div>
+<div class="about-images">
+<img alt="Manicure" src="https://images.pexels.com/photos/7664093/pexels-photo-7664093.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+<img alt="Nail art" src="https://images.pexels.com/photos/704815/pexels-photo-704815.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400"/>
+<img alt="Nail polish" src="https://images.pexels.com/photos/12653042/pexels-photo-12653042.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400"/>
+</div>
+</div>
+</section>
+<!-- SERVICES -->
+<section id="services">
+<div class="services-inner">
+<div class="services-header">
+<div>
+<p class="section-label">What We Offer</p>
+<h2 class="section-title">Services</h2>
+</div>
+<a class="combo-badge" href="#services"><span class="tag">✦ Special Deal</span> Mani + Pedi Combo $55</a>
+</div>
+<p style="font-size:0.85rem;color:var(--mid);margin-bottom:2rem;transition:color 0.4s">Tap any service to see full pricing</p>
+<div class="services-grid">
+<div class="service-card">
+<img alt="Classic manicure" src="https://images.pexels.com/photos/16041438/pexels-photo-16041438.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+<div class="service-card-body">
+<div class="service-card-name">Classic Manicure</div>
+<p class="service-card-desc">Shape, buff, cuticle care, and your choice from our extensive color wall.</p>
+<button class="service-toggle" onclick="togglePricing(this)">Tap for pricing <span class="arrow">›</span></button>
+<div class="pricing-table">
+<div class="pricing-section-title">Manicure</div>
+<div class="price-row"><span>Basic Manicure</span><span class="price">$20</span></div>
+<div class="price-row"><span>French Manicure</span><span class="price">$25</span></div>
+<div class="price-row"><span>Buffing Manicure</span><span class="price">$25</span></div>
+<div class="price-row"><span>Polish Change</span><span class="price">$12</span></div>
+</div>
+</div>
+</div>
+<div class="service-card">
+<img alt="Gel manicure" src="https://images.pexels.com/photos/7664093/pexels-photo-7664093.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+<div class="service-card-body">
+<div class="service-card-name">Gel &amp; UV Light</div>
+<p class="service-card-desc">Long-lasting gel and UV light concept nails — chip-free for 2–3 weeks.</p>
+<button class="service-toggle" onclick="togglePricing(this)">Tap for pricing <span class="arrow">›</span></button>
+<div class="pricing-table">
+<div class="pricing-section-title">Color Gel</div>
+<div class="price-row"><span>Gel Manicure</span><span class="price">$45</span></div>
+<div class="price-row"><span>Gel Couture (+upgrade)</span><span class="price">+$5</span></div>
+<div class="price-row"><span>French Gel</span><span class="price">$55</span></div>
+<div class="price-row"><span>Gel Pedicure</span><span class="price">$60</span></div>
+<div class="pricing-section-title">UV Light Concept</div>
+<div class="price-row"><span>Regular Set</span><span class="price">$100</span></div>
+<div class="price-row"><span>French Set</span><span class="price">$115</span></div>
+<div class="price-row"><span>Regular Fill-In</span><span class="price">$70</span></div>
+<div class="price-row"><span>French Fill-In</span><span class="price">$85</span></div>
+</div>
+</div>
+</div>
+<div class="service-card">
+<img alt="Pedicure" src="https://images.pexels.com/photos/17056222/pexels-photo-17056222.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+<div class="service-card-body">
+<div class="service-card-name">Pedicure</div>
+<p class="service-card-desc">Soak, scrub, massage, shape, and polish. A relaxing experience — not a rushed one.</p>
+<button class="service-toggle" onclick="togglePricing(this)">Tap for pricing <span class="arrow">›</span></button>
+<div class="pricing-table">
+<div class="pricing-section-title">Classic Pedicure</div>
+<div class="price-row"><span>Basic Pedicure</span><span class="price">$35</span></div>
+<div class="price-row"><span>French Pedicure</span><span class="price">$40</span></div>
+<div class="price-row"><span>Buffing Pedicure</span><span class="price">$40</span></div>
+<div class="price-row"><span>Callus Eliminator</span><span class="price">+$15</span></div>
+<div class="pricing-section-title">Spa Pedicure</div>
+<div class="price-row"><span>Green Tea</span><span class="price">$65</span></div>
+<div class="price-row"><span>Coffee &amp; Coconut</span><span class="price">$65</span></div>
+<div class="price-row"><span>Pearl</span><span class="price">$75</span></div>
+<div class="price-row"><span>Milk &amp; Honey</span><span class="price">$75</span></div>
+<div class="price-row"><span>Organic Rose</span><span class="price">$80</span></div>
+<div class="price-row"><span>Volcano</span><span class="price">$100</span></div>
+</div>
+</div>
+</div>
+<div class="service-card">
+<img alt="Acrylic nails" src="https://images.pexels.com/photos/15491629/pexels-photo-15491629.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+<div class="service-card-body">
+<div class="service-card-name">Acrylic &amp; Fill-In</div>
+<p class="service-card-desc">Full sets and fill-ins to keep your nails strong and looking pristine.</p>
+<button class="service-toggle" onclick="togglePricing(this)">Tap for pricing <span class="arrow">›</span></button>
+<div class="pricing-table">
+<div class="pricing-section-title">UV Light Concept</div>
+<div class="price-row"><span>Regular Set</span><span class="price">$100</span></div>
+<div class="price-row"><span>French Set</span><span class="price">$115</span></div>
+<div class="price-row"><span>Regular Fill-In</span><span class="price">$70</span></div>
+<div class="price-row"><span>French Fill-In</span><span class="price">$85</span></div>
+</div>
+</div>
+</div>
+<div class="service-card">
+<img alt="Nail art" src="https://images.pexels.com/photos/704815/pexels-photo-704815.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+<div class="service-card-body">
+<div class="service-card-name">Nail Art</div>
+<p class="service-card-desc">From simple accents and French tips to detailed designs — ask what's possible.</p>
+<button class="service-toggle" onclick="togglePricing(this)">Tap for pricing <span class="arrow">›</span></button>
+<div class="pricing-table">
+<div class="pricing-section-title">Nail Art</div>
+<div class="price-row"><span>Accent Design</span><span class="price">Ask us</span></div>
+<div class="price-row"><span>Full Nail Art</span><span class="price">Ask us</span></div>
+<div class="price-row"><span>French Tips</span><span class="price">From $25</span></div>
+<div class="price-row"><span>Glitter / Gems</span><span class="price">Ask us</span></div>
+</div>
+</div>
+</div>
+<div class="service-card">
+<img alt="Waxing" src="https://images.pexels.com/photos/18809788/pexels-photo-18809788.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600"/>
+<div class="service-card-body">
+<div class="service-card-name">Organic Waxing</div>
+<p class="service-card-desc">Quick, clean, professional organic waxing — available alongside any nail appointment.</p>
+<button class="service-toggle" onclick="togglePricing(this)">Tap for pricing <span class="arrow">›</span></button>
+<div class="pricing-table">
+<div class="pricing-section-title">Face</div>
+<div class="price-row"><span>Eyebrow</span><span class="price">$12</span></div>
+<div class="price-row"><span>Lip</span><span class="price">$10</span></div>
+<div class="price-row"><span>Chin</span><span class="price">$10+</span></div>
+<div class="pricing-section-title">Body</div>
+<div class="price-row"><span>Under Arm</span><span class="price">$15</span></div>
+<div class="price-row"><span>Half Arm</span><span class="price">$25</span></div>
+<div class="price-row"><span>Full Arm</span><span class="price">$35</span></div>
+<div class="price-row"><span>Half Leg</span><span class="price">$30</span></div>
+<div class="price-row"><span>Full Leg</span><span class="price">$50</span></div>
+<div class="price-row"><span>Bikini</span><span class="price">$20+</span></div>
+<div class="price-row"><span>Brazilian</span><span class="price">$45+</span></div>
+<div class="price-row"><span>Chest</span><span class="price">$35</span></div>
+<div class="price-row"><span>Back</span><span class="price">$45</span></div>
+<div class="price-row"><span>Back &amp; Shoulder</span><span class="price">$65</span></div>
+<div class="pricing-section-title">Chair Massage</div>
+<div class="price-row"><span>10 min</span><span class="price">$15</span></div>
+<div class="price-row"><span>15 min</span><span class="price">$23</span></div>
+<div class="price-row"><span>20 min</span><span class="price">$30</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- WHY US -->
+<section id="why">
+<div class="why-inner">
+<p class="section-label">Why Us</p>
+<h2 class="section-title">What makes us different.</h2>
+<div class="why-grid">
+<div class="why-card"><div class="why-icon">🚶</div><div class="why-title">Walk-Ins Welcome</div><p class="why-desc">No appointment needed. Come in any time and we'll take care of you.</p></div>
+<div class="why-card"><div class="why-icon">✨</div><div class="why-title">Spotlessly Clean</div><p class="why-desc">Our clients consistently note how clean and well-kept the salon is. Every single day.</p></div>
+<div class="why-card"><div class="why-icon">🅿️</div><div class="why-title">Free Parking</div><p class="why-desc">Easy parking available on-site — no stress before your appointment.</p></div>
+<div class="why-card"><div class="why-icon">🎁</div><div class="why-title">Gift Certificates</div><p class="why-desc">Give the gift of a perfect mani or pedi. Gift certificates available in-salon.</p></div>
+</div>
+</div>
+</section>
+<!-- REVIEWS -->
+<section id="reviews">
+<div class="reviews-inner">
+<p class="section-label">What Clients Say</p>
+<h2 class="section-title">Real reviews.</h2>
+<div class="reviews-header">
+<div>
+<div class="rating-big">4.1</div>
+<div class="rating-stars">★★★★☆</div>
+<div class="rating-count">57 Google Reviews</div>
+</div>
+</div>
+<div class="reviews-grid">
+<div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"For my first time coming here I had a great pedicure followed by a gel manicure. The facilities are super clean and the staff is friendly."</p><div class="review-meta">Verified Customer · Google Review</div></div>
+<div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">"They had a nice color selection and the wait wasn't too bad considering I didn't make an appointment. This is my go-to nail spot."</p><div class="review-meta">Verified Customer · Google Review</div></div>
+<div class="review-card"><div class="review-stars">★★★★☆</div><p class="review-text">"Staff are friendly and the place has parking — which is a huge bonus. Easy to walk in and get taken care of right away."</p><div class="review-meta">Verified Customer · Google Review</div></div>
+</div>
+</div>
+</section>
+<!-- HOURS & LOCATION -->
+<section id="hours">
+<div class="hours-inner">
+<div>
+<p class="section-label">When We're Open</p>
+<h2 class="section-title">Hours</h2>
+<table class="hours-table">
+<tr><td>Monday</td><td>10:00 AM – 7:30 PM</td></tr>
+<tr><td>Tuesday</td><td>10:00 AM – 7:30 PM</td></tr>
+<tr><td>Wednesday</td><td>10:00 AM – 7:30 PM</td></tr>
+<tr><td>Thursday</td><td>10:00 AM – 7:30 PM</td></tr>
+<tr><td>Friday</td><td>10:00 AM – 7:30 PM</td></tr>
+<tr><td>Saturday</td><td>9:30 AM – 7:00 PM</td></tr>
+<tr><td>Sunday</td><td>10:00 AM – 6:00 PM</td></tr>
+</table>
+</div>
+<div>
+<p class="section-label">Find Us</p>
+<h2 class="section-title">Location</h2>
+<div class="location-card">
+<div class="location-map-placeholder">📍</div>
+<div class="location-details">
+<div class="location-row">
+<span class="loc-icon">📍</span>
+<div>
+<strong>Address</strong>
+<span><br/>Toms River NJ</span>
+</div>
+</div>
+<div class="location-row">
+<span class="loc-icon">📞</span>
+<div>
+<strong>Phone</strong>
+<span><a href="tel:+18482237477">+1 848-223-7477</a></span>
+</div>
+</div>
+<div class="location-row">
+<span class="loc-icon">🅿️</span>
+<div><strong>Parking</strong><span>Free parking available on-site</span></div>
+</div>
+<div class="location-row">
+<span class="loc-icon">💳</span>
+<div><strong>Payment</strong><span>Cash, Visa, Mastercard, local checks · Venmo &amp; Zelle for tips</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA BANNER -->
+<div class="cta-banner">
+<p class="section-label">Ready?</p>
+<h2>Come in — or give us a call.</h2>
+<p>Walk-ins are always welcome. If you'd like to plan ahead, give us a call and we'll hold a spot. Either way, leave with nails you're proud of.</p>
+<div class="cta-actions">
+<a class="btn-light" href="#">Call +1 848-223-7477</a>
+<a class="btn-rose" href="https://maps.google.com">Get directions →</a>
+</div>
+</div>
+<!-- FOOTER -->
+<footer>
+<div>
+<div class="footer-brand">Toms River Nails &amp; Spa</div>
+<div class="footer-sub"> · +1 848-223-7477</div>
+</div>
+<ul class="footer-links">
+<li><a href="#services">Services</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#hours">Hours</a></li>
+</ul>
+
+</footer>
+
+<script>
+      function togglePricing(btn) {
+        var table = btn.nextElementSibling;
+        var isOpen = table.classList.contains('visible');
+        table.classList.toggle('visible', !isOpen);
+        btn.classList.toggle('open', !isOpen);
+        btn.querySelector('.arrow').textContent = isOpen ? '›' : '↓';
+      }
+      var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      var today = days[new Date().getDay()];
+      document.querySelectorAll('.hours-table tr').forEach(function(row) {
+        if (row.cells[0] && row.cells[0].textContent.trim() === today) row.classList.add('today');
+      });
+    </script></body>
+</html>
